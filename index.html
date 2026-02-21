@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Website Nata</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f4f4;
+      margin: 0;
+      padding: 0;
+    }
+
+    a { text-decoration: none; }
+
+    /* Container utama */
+    .container {
+      width: 90%;
+      max-width: 600px;
+      margin: 80px auto 50px auto;
+      background: white;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+
+    button {
+      background-color: #25D366;
+      color: white;
+      border: none;
+      padding: 12px 25px;
+      font-size: 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      margin-top: 15px;
+      margin-bottom: 30px;
+      transition: all 0.3s ease;
+    }
+
+    button:hover {
+      background-color: #1ebe5d;
+      transform: scale(1.05);
+    }
+
+    /* Section layanan */
+    .services-section {
+      background-color: #f0f0f0;
+      padding: 50px 0;
+    }
+
+    .services {
+      display: flex;
+      justify-content: space-between;
+      margin: 0 auto;
+      gap: 15px;
+      flex-wrap: wrap;
+      width: 90%;
+      max-width: 1000px;
+    }
+
+    .service-box {
+      flex: 1 1 calc(33% - 10px);
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      transition: all 0.3s ease;
+      text-align: center;
+    }
+
+    .service-box:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    }
+
+    .service-box p:hover {
+      color: #2c3e50;
+      font-weight: bold;
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+
+    /* Animasi scroll */
+    .animate {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.6s ease;
+    }
+
+    .animate.show { opacity: 1; transform: translateY(0); }
+
+    /* Testimoni */
+    .testimoni-section {
+      background-color: #fff;
+      padding: 50px 0;
+      text-align: center;
+    }
+
+    .testimonial {
+      max-width: 700px;
+      margin: 20px auto;
+      background-color: #f9f9f9;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    }
+
+    .testimonial p { font-style: italic; }
+    .testimonial h4 { margin-top: 10px; color: #333; }
+
+    /* Footer */
+    footer {
+      background-color: #25D366;
+      color: white;
+      text-align: center;
+      padding: 30px 0;
+      margin-top: 50px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Container utama -->
+  <div class="container">
+    <img src="nata.png" style="width:150px; border-radius:50%; margin-bottom:15px;">
+    <h1>Jasa Website Nata</h1>
+    <p>Saya menerima jasa pembuatan website untuk UMKM, personal branding, dan landing page bisnis.</p>
+    <a href="https://wa.me/628xxxxxxxxxx?text=Halo%20saya%20mau%20tanya%20jasa%20website">
+      <button>Chat WhatsApp</button>
+    </a>
+  </div>
+
+  <!-- Section layanan -->
+  <div class="services-section">
+    <div class="services">
+      <div class="service-box animate" style="background-color:#fffae6;">
+        <img src="https://via.placeholder.com/80/FFA500/000000?text=LP" style="margin-bottom:15px;">
+        <h3>Landing Page</h3>
+        <p>Bikin website simpel untuk promosi produk / jasa.</p>
+      </div>
+
+      <div class="service-box animate" style="background-color:#e6f7ff;">
+        <img src="https://via.placeholder.com/80/00BFFF/000000?text=PB" style="margin-bottom:15px;">
+        <h3>Personal Branding</h3>
+        <p>Bikin website untuk personal portfolio / profil profesional.</p>
+      </div>
+
+      <div class="service-box animate" style="background-color:#e6ffe6;">
+        <img src="https://via.placeholder.com/80/32CD32/000000?text=UMKM" style="margin-bottom:15px;">
+        <h3>UMKM</h3>
+        <p>Bikin website untuk usaha kecil & menengah biar lebih terlihat online.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Testimoni -->
+  <div class="testimoni-section">
+    <h2>Testimoni Client</h2>
+    <div class="testimonial animate">
+      <p>"Website yang dibuat Nata sangat rapi dan cepat! Sangat membantu promosi bisnis saya."</p>
+      <h4>- Budi, UMKM Kopi</h4>
+    </div>
+    <div class="testimonial animate">
+      <p>"Landing page profesional dan mudah diakses. Sangat recommended!"</p>
+      <h4>- Sari, Freelancer</h4>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2026 Jasa Website Nata. Hubungi WA: <a href="https://wa.me/628xxxxxxxxxx?text=Halo%20saya%20mau%20tanya%20jasa%20website" style="color:white; font-weight:bold;">Klik Disini</a></p>
+  </footer>
+
+  <!-- Script scroll animasi -->
+  <script>
+    const boxes = document.querySelectorAll('.animate');
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if(entry.isIntersecting) entry.target.classList.add('show');
+      });
+    }, { threshold: 0.2 });
+    boxes.forEach(box => observer.observe(box));
+  </script>
+
+</body>
+  </html>
